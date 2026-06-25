@@ -7,46 +7,86 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; min-height: 100vh; }
-.header { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; padding: 24px 0; text-align: center; }
+
+.header { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; padding: 28px 0; text-align: center; }
 .header h1 { font-size: 28px; margin-bottom: 6px; }
 .header p { opacity: 0.85; font-size: 14px; }
+
 .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
 .card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 .card h2 { font-size: 18px; margin-bottom: 14px; color: #444; border-left: 4px solid #667eea; padding-left: 10px; }
+
 label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
-input[type="text"], input[type="password"], textarea {
+input[type="text"], input[type="password"], textarea, select {
   width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 8px;
-  font-size: 14px; font-family: inherit; transition: border-color 0.2s;
+  font-size: 14px; font-family: inherit; transition: border-color 0.2s; background: #fff;
 }
-input:focus, textarea:focus { outline: none; border-color: #667eea; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: #667eea; }
 textarea { resize: vertical; min-height: 120px; }
+
 .api-row { display: flex; gap: 10px; align-items: end; }
 .api-row input { flex: 1; }
-.btn { padding: 10px 22px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+
+.btn { padding: 10px 22px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
 .btn-primary { background: #667eea; color: #fff; }
 .btn-primary:hover { background: #5a6fd6; }
 .btn-primary:disabled { background: #aab; cursor: not-allowed; }
+.btn-image { background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; }
+.btn-image:hover { background: linear-gradient(135deg, #e77ef0, #e4445b); }
+.btn-image:disabled { background: #ccc; cursor: not-allowed; }
 .btn-secondary { background: #e9ecef; color: #555; }
 .btn-secondary:hover { background: #dee2e6; }
 .btn-copy { background: #28a745; color: #fff; }
 .btn-copy:hover { background: #218838; }
+
 .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-.result-area { white-space: pre-wrap; line-height: 1.7; min-height: 100px; padding: 16px; background: #fafbfc; border-radius: 8px; border: 1px solid #e9ecef; }
+
+.result-text { white-space: pre-wrap; line-height: 1.7; min-height: 100px; padding: 16px; background: #fafbfc; border-radius: 8px; border: 1px solid #e9ecef; }
+
+.image-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e9ecef; }
+.image-section h3 { font-size: 16px; margin-bottom: 12px; color: #555; }
+.image-prompt-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.image-prompt-row input { flex: 1; }
+.image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+.image-item { border-radius: 10px; overflow: hidden; border: 1px solid #e9ecef; background: #fafbfc; }
+.image-item img { width: 100%; display: block; cursor: pointer; }
+.image-item .image-caption { padding: 10px; font-size: 13px; color: #666; }
+.image-item .image-actions { padding: 0 10px 10px; display: flex; gap: 8px; }
+.image-item .btn { padding: 6px 14px; font-size: 12px; }
+
 .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid #fff4; border-top-color: #fff; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; margin-right: 8px; }
+.spinner-dark { border-color: #ddd4; border-top-color: #667eea; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
 .hint { font-size: 12px; color: #888; margin-top: 4px; }
 .toggle-eye { background: none; border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-size: 14px; }
+
+.tab-bar { display: flex; gap: 0; margin-bottom: 20px; border-radius: 10px; overflow: hidden; border: 1.5px solid #667eea; }
+.tab { flex: 1; padding: 12px; text-align: center; font-weight: 600; font-size: 14px; cursor: pointer; background: #fff; color: #667eea; transition: all 0.2s; }
+.tab.active { background: #667eea; color: #fff; }
+.tab:hover:not(.active) { background: #f0f0ff; }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; }
+.modal-overlay.show { display: flex; }
+.modal-overlay img { max-width: 90%; max-height: 90%; border-radius: 8px; }
+
+.status-bar { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; display: none; }
+.status-bar.loading { display: block; background: #e8f0fe; color: #1a73e8; }
+.status-bar.error { display: block; background: #fce8e6; color: #d93025; }
+.status-bar.success { display: block; background: #e6f4ea; color: #137333; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>AI 제안서 생성기</h1>
-  <p>양식을 업로드하면, AI가 새로운 제안서를 작성해 드립니다</p>
+  <p>양식을 참고하여 AI가 텍스트와 이미지를 포함한 제안서를 작성합니다</p>
 </div>
 
 <div class="container">
 
+  <!-- API 설정 -->
   <div class="card">
     <h2>API 설정</h2>
     <label for="apiKey">Google Gemini API Key</label>
@@ -54,15 +94,17 @@ textarea { resize: vertical; min-height: 120px; }
       <input type="password" id="apiKey" placeholder="API 키를 입력하세요">
       <button class="toggle-eye" onclick="toggleKey()">👁</button>
     </div>
-    <p class="hint">API 키는 브라우저에 저장되며 외부로 전송되지 않습니다 (Google API 직접 호출)</p>
+    <p class="hint">API 키는 브라우저 로컬에만 저장되며, Google API를 직접 호출합니다</p>
   </div>
 
+  <!-- 제안서 양식 -->
   <div class="card">
     <h2>1. 제안서 양식 (템플릿)</h2>
     <label for="template">기존 제안서 양식을 붙여넣으세요</label>
     <textarea id="template" rows="10" placeholder="예시:&#10;&#10;[프로젝트명]&#10;1. 프로젝트 개요&#10;2. 목표 및 범위&#10;3. 추진 전략&#10;4. 일정 계획&#10;5. 예산&#10;6. 기대 효과"></textarea>
   </div>
 
+  <!-- 새 제안서 정보 -->
   <div class="card">
     <h2>2. 새 제안서 정보</h2>
     <label for="topic">제안서 주제 / 프로젝트명</label>
@@ -71,22 +113,49 @@ textarea { resize: vertical; min-height: 120px; }
     <textarea id="details" rows="5" placeholder="예: 예산은 5천만원 이내, 3개월 일정, 대상 부서는 고객지원팀"></textarea>
   </div>
 
+  <!-- 생성 버튼 -->
   <div class="card">
     <div class="actions">
-      <button class="btn btn-primary" id="generateBtn" onclick="generate()">제안서 생성</button>
+      <button class="btn btn-primary" id="generateBtn" onclick="generateText()">제안서 텍스트 생성</button>
       <button class="btn btn-secondary" onclick="clearAll()">초기화</button>
     </div>
   </div>
 
+  <!-- 결과 -->
   <div class="card" id="resultCard" style="display:none;">
     <h2>생성된 제안서</h2>
-    <div class="result-area" id="result"></div>
+
+    <div id="textStatus" class="status-bar"></div>
+    <div class="result-text" id="resultText"></div>
+
     <div class="actions">
-      <button class="btn btn-copy" onclick="copyResult()">복사</button>
-      <button class="btn btn-secondary" onclick="downloadResult()">다운로드 (.txt)</button>
+      <button class="btn btn-copy" onclick="copyResult()">텍스트 복사</button>
+      <button class="btn btn-secondary" onclick="downloadText()">텍스트 다운로드 (.txt)</button>
+    </div>
+
+    <!-- 이미지 생성 섹션 -->
+    <div class="image-section">
+      <h3>제안서용 이미지 생성</h3>
+      <p class="hint" style="margin-bottom:10px;">제안서에 삽입할 다이어그램, 일러스트 등을 AI로 생성합니다 (gemini-3.1-flash-image-preview)</p>
+
+      <div id="imageStatus" class="status-bar"></div>
+
+      <div class="image-prompt-row">
+        <input type="text" id="imagePrompt" placeholder="예: 프로젝트 추진 일정 간트차트, 시스템 아키텍처 다이어그램">
+        <button class="btn btn-image" id="imageBtn" onclick="generateImage()">이미지 생성</button>
+      </div>
+
+      <button class="btn btn-secondary" id="autoImageBtn" onclick="autoGenerateImages()" style="margin-bottom:12px;">제안서 내용 기반 이미지 자동 추천 및 생성</button>
+
+      <div class="image-grid" id="imageGrid"></div>
     </div>
   </div>
 
+</div>
+
+<!-- 이미지 확대 모달 -->
+<div class="modal-overlay" id="imageModal" onclick="this.classList.remove('show')">
+  <img id="modalImg" src="" alt="">
 </div>
 
 <script>
@@ -98,21 +167,43 @@ function toggleKey() {
   el.type = el.type === 'password' ? 'text' : 'password';
 }
 
-async function generate() {
-  const apiKey = document.getElementById('apiKey').value.trim();
+function getApiKey() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (!key) { alert('API 키를 입력해주세요.'); return null; }
+  localStorage.setItem('gemini_api_key', key);
+  return key;
+}
+
+function setStatus(id, type, msg) {
+  const el = document.getElementById(id);
+  el.className = 'status-bar ' + type;
+  el.textContent = msg;
+}
+
+function hideStatus(id) {
+  document.getElementById(id).className = 'status-bar';
+  document.getElementById(id).style.display = 'none';
+}
+
+// ── 텍스트 생성 ──
+async function generateText() {
+  const apiKey = getApiKey();
+  if (!apiKey) return;
+
   const template = document.getElementById('template').value.trim();
   const topic = document.getElementById('topic').value.trim();
   const details = document.getElementById('details').value.trim();
 
-  if (!apiKey) return alert('API 키를 입력해주세요.');
   if (!template) return alert('제안서 양식을 입력해주세요.');
   if (!topic) return alert('제안서 주제를 입력해주세요.');
-
-  localStorage.setItem('gemini_api_key', apiKey);
 
   const btn = document.getElementById('generateBtn');
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>생성 중...';
+
+  document.getElementById('resultCard').style.display = 'block';
+  setStatus('textStatus', 'loading', '제안서를 생성하고 있습니다...');
+  document.getElementById('resultText').textContent = '';
 
   const prompt = `당신은 전문 제안서 작성자입니다. 아래 제안서 양식(템플릿)을 참고하여, 주어진 주제에 맞는 새로운 제안서를 작성해주세요.
 
@@ -142,27 +233,178 @@ ${details ? `## 추가 요구사항\n${details}` : ''}
     const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!text) throw new Error('응답을 생성하지 못했습니다.');
 
-    document.getElementById('result').textContent = text;
-    document.getElementById('resultCard').style.display = 'block';
+    document.getElementById('resultText').textContent = text;
+    setStatus('textStatus', 'success', '제안서가 성공적으로 생성되었습니다.');
     document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
   } catch (e) {
-    alert('오류: ' + e.message);
+    setStatus('textStatus', 'error', '오류: ' + e.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = '제안서 생성';
+    btn.textContent = '제안서 텍스트 생성';
   }
 }
 
+// ── 이미지 생성 ──
+async function generateImage() {
+  const apiKey = getApiKey();
+  if (!apiKey) return;
+
+  const promptText = document.getElementById('imagePrompt').value.trim();
+  if (!promptText) return alert('이미지 설명을 입력해주세요.');
+
+  const btn = document.getElementById('imageBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>생성 중...';
+  setStatus('imageStatus', 'loading', '이미지를 생성하고 있습니다...');
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `비즈니스 제안서에 사용할 전문적인 이미지를 생성해주세요: ${promptText}. 깔끔하고 전문적인 비즈니스 스타일로 만들어주세요.` }] }],
+        generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+
+    const parts = data.candidates?.[0]?.content?.parts || [];
+    let added = false;
+    for (const part of parts) {
+      if (part.inlineData) {
+        addImageToGrid(part.inlineData.data, part.inlineData.mimeType, promptText);
+        added = true;
+      }
+    }
+    if (!added) throw new Error('이미지를 생성하지 못했습니다. 다른 프롬프트를 시도해보세요.');
+    setStatus('imageStatus', 'success', '이미지가 생성되었습니다.');
+  } catch (e) {
+    setStatus('imageStatus', 'error', '오류: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '이미지 생성';
+  }
+}
+
+// ── 자동 이미지 추천 ──
+async function autoGenerateImages() {
+  const apiKey = getApiKey();
+  if (!apiKey) return;
+
+  const proposalText = document.getElementById('resultText').textContent.trim();
+  if (!proposalText) return alert('먼저 제안서 텍스트를 생성해주세요.');
+
+  const btn = document.getElementById('autoImageBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner spinner-dark"></span>이미지 추천 분석 중...';
+  setStatus('imageStatus', 'loading', '제안서를 분석하여 필요한 이미지를 추천하고 있습니다...');
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `아래 제안서를 분석하여, 제안서에 삽입하면 좋을 이미지 3개를 추천해주세요.
+각 이미지에 대해 영어로 된 생성 프롬프트를 작성해주세요.
+
+반드시 아래 JSON 형식으로만 응답하세요 (다른 텍스트 없이):
+[
+  {"title": "이미지 제목 (한국어)", "prompt": "image generation prompt in English"},
+  {"title": "이미지 제목 (한국어)", "prompt": "image generation prompt in English"},
+  {"title": "이미지 제목 (한국어)", "prompt": "image generation prompt in English"}
+]
+
+제안서:
+${proposalText.substring(0, 3000)}` }] }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+
+    let text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const jsonMatch = text.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) throw new Error('이미지 추천을 파싱하지 못했습니다.');
+
+    const suggestions = JSON.parse(jsonMatch[0]);
+    setStatus('imageStatus', 'loading', `${suggestions.length}개의 이미지를 생성하고 있습니다...`);
+
+    for (let i = 0; i < suggestions.length; i++) {
+      const s = suggestions[i];
+      setStatus('imageStatus', 'loading', `이미지 생성 중... (${i + 1}/${suggestions.length}) - ${s.title}`);
+
+      try {
+        const imgUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${apiKey}`;
+        const imgRes = await fetch(imgUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Create a professional business diagram/illustration: ${s.prompt}. Clean, modern, professional style suitable for a business proposal document.` }] }],
+            generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+          })
+        });
+        const imgData = await imgRes.json();
+        if (imgData.error) throw new Error(imgData.error.message);
+
+        const parts = imgData.candidates?.[0]?.content?.parts || [];
+        for (const part of parts) {
+          if (part.inlineData) {
+            addImageToGrid(part.inlineData.data, part.inlineData.mimeType, s.title);
+          }
+        }
+      } catch (imgErr) {
+        console.warn(`이미지 "${s.title}" 생성 실패:`, imgErr.message);
+      }
+    }
+    setStatus('imageStatus', 'success', '이미지 생성이 완료되었습니다.');
+  } catch (e) {
+    setStatus('imageStatus', 'error', '오류: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '제안서 내용 기반 이미지 자동 추천 및 생성';
+  }
+}
+
+function addImageToGrid(base64, mimeType, caption) {
+  const grid = document.getElementById('imageGrid');
+  const dataUrl = `data:${mimeType};base64,${base64}`;
+
+  const item = document.createElement('div');
+  item.className = 'image-item';
+  item.innerHTML = `
+    <img src="${dataUrl}" alt="${caption}" onclick="showModal(this.src)">
+    <div class="image-caption">${caption}</div>
+    <div class="image-actions">
+      <button class="btn btn-copy" onclick="downloadImage('${dataUrl}', '${caption.replace(/'/g, '')}')">다운로드</button>
+    </div>
+  `;
+  grid.appendChild(item);
+}
+
+function showModal(src) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('imageModal').classList.add('show');
+}
+
 function copyResult() {
-  navigator.clipboard.writeText(document.getElementById('result').textContent);
+  navigator.clipboard.writeText(document.getElementById('resultText').textContent);
   alert('복사되었습니다!');
 }
 
-function downloadResult() {
-  const blob = new Blob([document.getElementById('result').textContent], { type: 'text/plain' });
+function downloadText() {
+  const blob = new Blob([document.getElementById('resultText').textContent], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = '제안서.txt';
+  a.click();
+}
+
+function downloadImage(dataUrl, name) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = (name || '이미지') + '.png';
   a.click();
 }
 
@@ -170,8 +412,11 @@ function clearAll() {
   document.getElementById('template').value = '';
   document.getElementById('topic').value = '';
   document.getElementById('details').value = '';
-  document.getElementById('result').textContent = '';
+  document.getElementById('resultText').textContent = '';
+  document.getElementById('imageGrid').innerHTML = '';
   document.getElementById('resultCard').style.display = 'none';
+  hideStatus('textStatus');
+  hideStatus('imageStatus');
 }
 </script>
 </body>
